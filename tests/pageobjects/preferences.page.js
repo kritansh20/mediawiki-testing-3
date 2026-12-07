@@ -87,8 +87,10 @@ class PreferencesPage extends Page {
 		const label = `${ code } · ${ name }`;
 		await this.open( 'personal' );
 		await this.languageInput.waitForDisplayed();
+		await this.choose( this.languageInput );
 		await this.languageInput.setValue( name );
-		await this.languageOption( label ).waitForDisplayed();
+		await this.languageOption( label ).waitForDisplayed( { timeout: 20000 } );
+		await this.languageOption( label ).scrollIntoView( { block: 'center' } );
 		await this.languageOption( label ).click();
 		await browser.waitUntil( async () => await this.languageSelect.getValue() === code );
 		await browser.keys( 'Tab' );
