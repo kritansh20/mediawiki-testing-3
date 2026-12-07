@@ -1,6 +1,7 @@
 import { config as baseConfig } from './wdio.conf.js';
 
 const base = baseConfig.capabilities[ 0 ];
+const useLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test( process.env.MW_SERVER || '' );
 
 export const config = {
 	...baseConfig,
@@ -9,7 +10,7 @@ export const config = {
 	hostname: 'hub.browserstack.com',
 	services: [
 		[ 'browserstack', {
-			browserstackLocal: true,
+			browserstackLocal: useLocal,
 			opts: {
 				localIdentifier: 'mediawiki-testing-3'
 			},
@@ -35,8 +36,8 @@ export const config = {
 			browserVersion: 'latest',
 			projectName: 'mediawiki-testing-3',
 			buildName: 'mediawiki-testing-3',
-			local: true,
-			localIdentifier: 'mediawiki-testing-3'
+			local: useLocal,
+			...( useLocal && { localIdentifier: 'mediawiki-testing-3' } )
 		}
 	} ]
 };
