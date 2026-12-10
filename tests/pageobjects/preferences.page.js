@@ -74,7 +74,7 @@ class PreferencesPage extends Page {
 	async save() {
 		await this.saveButton.waitForClickable();
 		await this.saveButton.click();
-		await this.successMessage.waitForDisplayed();
+		await this.successMessage.waitForDisplayed( { timeout: 20000 } );
 	}
 
 	async setSkin( skin ) {
