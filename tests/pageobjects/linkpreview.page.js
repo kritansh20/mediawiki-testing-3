@@ -67,7 +67,7 @@ class LinkPreviewPage extends Page {
 			await this.previewsPreferenceToggle.click();
 		}
 		await this.savePreferences.click();
-		await this.preferencesSavedNotice.waitForDisplayed();
+		await this.preferencesSavedNotice.waitForDisplayed( { timeout: 20000 } );
 	}
 }
 

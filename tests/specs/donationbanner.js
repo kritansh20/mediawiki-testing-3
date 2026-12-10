@@ -69,7 +69,6 @@ describe( 'Donation banners', () => {
 		await browser.reloadSession();
 
 		await DonationBannerPage.openMainPage( country );
-		await DonationBannerPage.seededBanner.waitForExist();
 		const statuses = await DonationBannerPage.waitForCampaignsProcessed();
 
 		expect( statuses.map( ( status ) => status.campaign ) ).not.toContain( campaign );

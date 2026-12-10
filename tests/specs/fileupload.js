@@ -26,7 +26,12 @@ describe( 'File upload', () => {
 	}
 
 	async function imageUrlPath( name ) {
-		return new URL( ( await fileInfo( name ) ).imageinfo[ 0 ].url ).pathname;
+		let info;
+		await browser.waitUntil( async () => {
+			info = await fileInfo( name );
+			return info && info.imageinfo && info.imageinfo[ 0 ];
+		}, { timeout: 15000, timeoutMsg: `imageinfo not available for ${ name } after 15s` } );
+		return new URL( info.imageinfo[ 0 ].url ).pathname;
 	}
 
 	before( async () => {
